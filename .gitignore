@@ -7,8 +7,11 @@ data/processed/
 *.duckdb
 *.duckdb.wal
 
-# Reports / generated figures
-reports/figures/*.png
+# Reports / generated figures (kept local, not published)
+reports/
+
+# LinkedIn post slide generator (kept local)
+scripts/08_slides.py
 
 # Python caches
 __pycache__/
