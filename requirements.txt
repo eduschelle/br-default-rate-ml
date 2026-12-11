@@ -1,0 +1,30 @@
+# ─────────────────────────────────────────────────────────────────────────
+# Dependencies for the ML-BACEN project (Python 3.14, Windows, RTX 5050).
+#
+# PyTorch is installed SEPARATELY from its own index (CUDA 12.8 / Blackwell
+# build) — see README / scripts. Everything below comes from normal PyPI.
+#
+# Versions are pinned (==) so the environment is REPRODUCIBLE: anyone who
+# runs `pip install -r requirements.txt` gets the exact same stack we used.
+# ─────────────────────────────────────────────────────────────────────────
+
+# --- Data handling & storage ---
+numpy==2.5.4
+pandas==3.0.6
+duckdb==1.5.6            # embedded analytical database (our single source of truth)
+pyarrow==22.0.0          # fast columnar interchange between pandas <-> duckdb
+requests==2.32.5         # HTTP client for the BACEN / IBGE public APIs
+
+# --- Classical ML & metrics ---
+scikit-learn==1.9.1      # baselines, metrics, preprocessing, calibration
+xgboost==3.4.1           # gradient boosting model #2
+statsmodels==0.14.6      # statistical baseline (SARIMAX) + diagnostics
+
+# --- Explainability ---
+shap==0.53.0
+
+# --- Plotting (error reports / figures) ---
+matplotlib==3.10.8
+
+# NOTE: torch is intentionally NOT listed here. CUDA wheels live on a
+# different index, so we install it with an explicit --index-url (see README).
