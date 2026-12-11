@@ -30,6 +30,23 @@ A 4-model, expanding-window backtest (2017–2026, one-month-ahead, 10 modalitie
 - The PyTorch MLP only became competitive after a **residual connection**
   (predict the *change* from last month, then add it back).
 
+### Error by credit modality
+
+Every model crushes the naive baseline, but the error concentrates in the
+volatile, high-rate overdraft lines (`cheque especial`) and credit cards.
+
+![Per-modality error by model](assets/mae_by_modality.png)
+
+### Explaining a single prediction (SHAP)
+
+SHAP decomposes one forecast into additive, signed contributions. Here the
+**PyTorch MLP** explains its high prediction for personal overdraft
+(`pf_cheque_esp`, Jan 2016): last month's rate (`y_lag1`) does almost all the
+work via the residual baseline, and the network only applies small nonlinear
+corrections — a clear fingerprint of the momentum-driven, residual design.
+
+![SHAP waterfall for the PyTorch MLP](assets/shap_mlp_waterfall.png)
+
 ## Stack
 
 - **Python 3.14**
