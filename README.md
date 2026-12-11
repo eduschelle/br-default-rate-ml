@@ -9,8 +9,6 @@ per-modality error analysis, and SHAP explanations.
 It doubles as a hands-on **PyTorch** tutorial (tensors, autograd, training
 loops, optimizers, regularization, GPU).
 
-![Model comparison](reports/figures/slides/slide_1.png)
-
 ## Headline results
 
 A 4-model, expanding-window backtest (2017–2026, one-month-ahead, 10 modalities):
@@ -31,9 +29,6 @@ A 4-model, expanding-window backtest (2017–2026, one-month-ahead, 10 modalitie
   the freshest out-of-sample month the two *simplest* models won.
 - The PyTorch MLP only became competitive after a **residual connection**
   (predict the *change* from last month, then add it back).
-
-A 6-slide visual summary lives in [`reports/figures/slides/`](reports/figures/slides/)
-(`carousel.pdf`).
 
 ## Stack
 
@@ -73,7 +68,8 @@ pip install -r requirements.txt
 | 4 | `04_intervals_report.py` | Conformal 80% intervals + per-modality error report |
 | 5 | `05_shap.py` | SHAP explanations for XGBoost |
 | 6 | `07_shap_mlp.py` | SHAP explanations for the PyTorch MLP (KernelExplainer) |
-| 7 | `08_slides.py` | Render the results carousel |
+
+All outputs (CSV reports, figures) are written to a local, git-ignored `reports/`.
 
 ## Project layout
 
@@ -89,7 +85,7 @@ src/mlbacen/
   models/          # baseline (naive + linear), xgboost, torch_mlp
 scripts/           # numbered, runnable pipeline steps (heavily commented)
 data/              # bacen.duckdb  (git-ignored, regenerable)
-reports/           # error reports, SHAP outputs, figures & slides
+reports/           # error reports, SHAP outputs, figures  (git-ignored, local)
 ```
 
 ## The data
